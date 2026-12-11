@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Make `dark:` respond to the .dark class we toggle in JS, not only the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-clay-50: #fdf4ee;
+  --color-clay-100: #faeadb;
+  --color-clay-200: #f2d1b4;
+  --color-clay-300: #e7b084;
+  --color-clay-400: #d88c58;
+  --color-clay-500: #c2693d;
+  --color-clay-600: #a3502b;
+  --color-clay-700: #823d22;
+  --color-clay-800: #682f1b;
+  --color-clay-900: #502612;
+
+  --color-gold-300: #f7deA0;
+  --color-gold-400: #f4c766;
+  --color-gold-500: #e3ad3f;
+  --color-gold-600: #c08a28;
+
+  --color-sage-400: #8fa888;
+  --color-sage-500: #6f8c68;
+  --color-sage-600: #55704f;
+
+  --color-ink-50: #f8f5f2;
+  --color-ink-100: #ece4dd;
+  --color-ink-200: #d8c9bd;
+  --color-ink-300: #b8a292;
+  --color-ink-400: #8f7562;
+  --color-ink-500: #6b5747;
+  --color-ink-600: #513f33;
+  --color-ink-700: #3d2e25;
+  --color-ink-800: #2a1f19;
+  --color-ink-900: #1c140f;
+  --color-ink-950: #120d09;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    70% { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf3ec;
+  --surface: #fffdfb;
+  --surface-soft: #f6ebe1;
+  --border-soft: rgba(80, 38, 18, 0.1);
+  --text-primary: #2a1f19;
+  --text-secondary: #7a6150;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #170f0a;
+  --surface: #20150e;
+  --surface-soft: #291c13;
+  --border-soft: rgba(255, 235, 215, 0.08);
+  --text-primary: #f6ece2;
+  --text-secondary: #b79c89;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  margin: 0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-soft) transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 999px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.font-display { font-family: var(--font-display); }
+
+@layer components {
+  .surface-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 1px 2px rgba(42, 20, 10, 0.04), 0 10px 24px -16px rgba(42, 20, 10, 0.18);
+  }
+}
+
+/*
+ * Live outside any @layer on purpose so they always win over a conflicting
+ * Tailwind padding utility on the same element — the base amount below is
+ * the whole top/bottom padding for that side, not an addition to a pt or pb
+ * utility applied on the same element.
+ */
+.safe-top { padding-top: calc(1.25rem + env(safe-area-inset-top, 0px)); }
+.safe-bottom { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
