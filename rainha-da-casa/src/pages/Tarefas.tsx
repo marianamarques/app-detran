@@ -4,6 +4,7 @@ import { Check, Plus } from "lucide-react";
 import Screen from "../components/Screen";
 import { useApp } from "../context/AppContext";
 import { Avatar, DynamicIcon, EmptyState } from "../components/ui";
+import type { ChoreTask } from "../data/mock";
 
 const categoryIcon: Record<string, string> = {
   Limpeza: "SprayCan",
@@ -14,13 +15,29 @@ const categoryIcon: Record<string, string> = {
   Pets: "PawPrint",
 };
 
+const roomIcon: Record<ChoreTask["room"], string> = {
+  Cozinha: "CookingPot",
+  Banheiros: "ShowerHead",
+  Sala: "Sofa",
+  Quartos: "BedDouble",
+  Lavanderia: "Shirt",
+  "Área externa": "Trees",
+};
+
+const roomOrder: ChoreTask["room"][] = ["Cozinha", "Banheiros", "Sala", "Quartos", "Lavanderia", "Área externa"];
+
 export default function Tarefas() {
   const { tasks, family, toggleTask } = useApp();
+  const [view, setView] = useState<"pessoa" | "ambiente">("pessoa");
   const [filter, setFilter] = useState<string>("todos");
 
   const filtered = filter === "todos" ? tasks : tasks.filter((t) => t.assignedTo === filter);
   const pending = filtered.filter((t) => t.status === "pendente");
   const done = filtered.filter((t) => t.status === "feita");
+
+  const byRoom = roomOrder
+    .map((room) => ({ room, items: pending.filter((t) => t.room === room).sort((a, b) => a.sequence - b.sequence) }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <Screen>
@@ -34,32 +51,49 @@ export default function Tarefas() {
         </button>
       </div>
 
-      <div className="mb-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="mb-4 flex rounded-2xl surface-card p-1">
         <button
-          onClick={() => setFilter("todos")}
-          className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-            filter === "todos" ? "bg-clay-600 text-white" : "surface-card text-[var(--text-secondary)]"
-          }`}
+          onClick={() => setView("pessoa")}
+          className={`flex-1 rounded-xl py-2 text-xs font-bold transition-colors ${view === "pessoa" ? "bg-clay-600 text-white" : "text-[var(--text-secondary)]"}`}
         >
-          Todos
+          Por pessoa
         </button>
-        {family.map((f) => (
+        <button
+          onClick={() => setView("ambiente")}
+          className={`flex-1 rounded-xl py-2 text-xs font-bold transition-colors ${view === "ambiente" ? "bg-clay-600 text-white" : "text-[var(--text-secondary)]"}`}
+        >
+          Por ambiente
+        </button>
+      </div>
+
+      {view === "pessoa" && (
+        <div className="mb-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
           <button
-            key={f.id}
-            onClick={() => setFilter(f.id)}
-            className={`flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-xs font-semibold transition-colors ${
-              filter === f.id ? "bg-clay-600 text-white" : "surface-card text-[var(--text-secondary)]"
+            onClick={() => setFilter("todos")}
+            className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              filter === "todos" ? "bg-clay-600 text-white" : "surface-card text-[var(--text-secondary)]"
             }`}
           >
-            <Avatar initials={f.name[0]} gradient={f.color} size={22} />
-            {f.name}
+            Todos
           </button>
-        ))}
-      </div>
+          {family.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setFilter(f.id)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pl-1.5 pr-3.5 text-xs font-semibold transition-colors ${
+                filter === f.id ? "bg-clay-600 text-white" : "surface-card text-[var(--text-secondary)]"
+              }`}
+            >
+              <Avatar initials={f.name[0]} gradient={f.color} size={22} />
+              {f.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       {filtered.length === 0 ? (
         <EmptyState icon="ListChecks" title="Nada por aqui" desc="Nenhuma tarefa para essa pessoa ainda." />
-      ) : (
+      ) : view === "pessoa" ? (
         <div className="space-y-5">
           {pending.length > 0 && (
             <div className="space-y-2">
@@ -116,6 +150,41 @@ export default function Tarefas() {
               </div>
             </div>
           )}
+        </div>
+      ) : (
+        <div className="space-y-5">
+          <p className="rounded-2xl bg-clay-500/[0.06] px-3.5 py-2.5 text-xs text-clay-700">
+            Método de Limpeza Inteligente: siga a sequência de cada cômodo, um de cada vez.
+          </p>
+          {byRoom.map((group) => (
+            <div key={group.room}>
+              <div className="mb-2 flex items-center gap-2 px-1">
+                <DynamicIcon name={roomIcon[group.room]} size={15} className="text-clay-600" />
+                <p className="text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)]">{group.room}</p>
+              </div>
+              <div className="space-y-2">
+                {group.items.map((t) => {
+                  const member = family.find((f) => f.id === t.assignedTo);
+                  return (
+                    <button
+                      key={t.id}
+                      onClick={() => toggleTask(t.id)}
+                      className="flex w-full items-center gap-3 rounded-3xl surface-card p-3.5 text-left"
+                    >
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-clay-500/15 text-[11px] font-bold text-clay-700">
+                        {t.sequence}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">{t.title}</span>
+                        <span className="block truncate text-xs text-[var(--text-secondary)]">{member?.name}</span>
+                      </span>
+                      {member && <Avatar initials={member.name[0]} gradient={member.color} size={28} />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       )}
     </Screen>

@@ -7,6 +7,7 @@ import { RequireAuth, RedirectIfAuth } from "./components/Guards";
 import Boot from "./pages/Boot";
 import Splash from "./pages/Splash";
 import Login from "./pages/Login";
+import Diagnostico from "./pages/Diagnostico";
 import Home from "./pages/Home";
 import Tarefas from "./pages/Tarefas";
 import Compras from "./pages/Compras";
@@ -14,6 +15,8 @@ import Financeiro from "./pages/Financeiro";
 import Cardapio from "./pages/Cardapio";
 import Familia from "./pages/Familia";
 import Perfil from "./pages/Perfil";
+import FaxinaRapida from "./pages/FaxinaRapida";
+import Rotina30Dias from "./pages/Rotina30Dias";
 
 export default function App() {
   return (
@@ -55,6 +58,9 @@ export default function App() {
             >
               <Route path="/cardapio" element={<Cardapio />} />
               <Route path="/familia" element={<Familia />} />
+              <Route path="/diagnostico" element={<Diagnostico />} />
+              <Route path="/faxina-rapida" element={<FaxinaRapida />} />
+              <Route path="/rotina-30-dias" element={<Rotina30Dias />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />

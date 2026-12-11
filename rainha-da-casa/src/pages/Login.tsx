@@ -16,6 +16,7 @@ export default function Login() {
     setLoading(true);
     await login();
     setLoading(false);
+    // Guards (RequireAuth) route to /diagnostico automatically when it's not done yet.
     navigate("/home", { replace: true });
   };
 
@@ -28,8 +29,8 @@ export default function Login() {
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-white shadow-lg">
             <Crown size={22} className="text-clay-600" fill="currentColor" />
           </div>
-          <h1 className="font-display text-2xl font-extrabold text-white">Bem-vinda de volta</h1>
-          <p className="text-sm text-white/75">Entre para ver a sua casa organizada hoje</p>
+          <h1 className="font-display text-2xl font-extrabold text-white">Tenha a casa sempre em ordem</h1>
+          <p className="text-sm text-white/75">Sem passar o dia inteiro limpando</p>
         </div>
       </div>
 

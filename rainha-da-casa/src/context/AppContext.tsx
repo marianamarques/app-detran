@@ -22,6 +22,9 @@ interface PersistedState {
   shopping: ShoppingItem[];
   bills: Bill[];
   meals: MealEntry[];
+  diagnosticDone: boolean;
+  diagnosticAnswers: Record<string, string>;
+  routineProgress: number[];
 }
 
 const STORAGE_KEY = "rainha-da-casa-state-v1";
@@ -36,6 +39,9 @@ function defaultState(): PersistedState {
     shopping: mockShopping,
     bills: mockBills,
     meals: mockMeals,
+    diagnosticDone: false,
+    diagnosticAnswers: {},
+    routineProgress: [],
   };
 }
 
@@ -59,6 +65,8 @@ interface AppContextValue extends PersistedState {
   toggleShoppingItem: (id: string) => void;
   addShoppingItem: (item: ShoppingItem) => void;
   payBill: (id: string) => Promise<void>;
+  completeDiagnostic: (answers: Record<string, string>) => void;
+  toggleRoutineDay: (day: number) => void;
   pendingTasksCount: number;
   pendingBillsTotal: number;
   shoppingTotal: number;
@@ -107,6 +115,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, bills: s.bills.map((b) => (b.id === id ? { ...b, status: "paga" } : b)) }));
   };
 
+  const completeDiagnostic = (answers: Record<string, string>) =>
+    setState((s) => ({ ...s, diagnosticDone: true, diagnosticAnswers: answers }));
+
+  const toggleRoutineDay = (day: number) =>
+    setState((s) => ({
+      ...s,
+      routineProgress: s.routineProgress.includes(day)
+        ? s.routineProgress.filter((d) => d !== day)
+        : [...s.routineProgress, day],
+    }));
+
   const pendingTasksCount = state.tasks.filter((t) => t.status === "pendente").length;
   const pendingBillsTotal = state.bills.filter((b) => b.status !== "paga").reduce((sum, b) => sum + b.value, 0);
   const shoppingTotal = state.shopping.reduce((sum, i) => sum + i.price, 0);
@@ -122,6 +141,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toggleShoppingItem,
       addShoppingItem,
       payBill,
+      completeDiagnostic,
+      toggleRoutineDay,
       pendingTasksCount,
       pendingBillsTotal,
       shoppingTotal,

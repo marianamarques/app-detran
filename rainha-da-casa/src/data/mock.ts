@@ -13,6 +13,8 @@ export interface ChoreTask {
   id: string;
   title: string;
   category: "Limpeza" | "Cozinha" | "Lavanderia" | "Organização" | "Compras" | "Pets";
+  room: "Cozinha" | "Banheiros" | "Sala" | "Quartos" | "Lavanderia" | "Área externa";
+  sequence: number;
   assignedTo: string;
   frequency: "Diária" | "Semanal" | "Mensal";
   status: TaskStatus;
@@ -60,15 +62,104 @@ export const mockFamily: FamilyMember[] = [
 ];
 
 export const mockTasks: ChoreTask[] = [
-  { id: "t1", title: "Lavar a louça do café", category: "Cozinha", assignedTo: "f1", frequency: "Diária", status: "feita", time: "08:00" },
-  { id: "t2", title: "Passar pano na cozinha", category: "Limpeza", assignedTo: "f2", frequency: "Diária", status: "pendente", time: "18:00" },
-  { id: "t3", title: "Arrumar os quartos", category: "Organização", assignedTo: "f3", frequency: "Diária", status: "pendente" },
-  { id: "t4", title: "Passear com o Bidu", category: "Pets", assignedTo: "f4", frequency: "Diária", status: "pendente", time: "17:00" },
-  { id: "t5", title: "Lavar roupas brancas", category: "Lavanderia", assignedTo: "f1", frequency: "Semanal", status: "pendente" },
-  { id: "t6", title: "Trocar lençóis", category: "Organização", assignedTo: "f2", frequency: "Semanal", status: "pendente" },
-  { id: "t7", title: "Limpar banheiros", category: "Limpeza", assignedTo: "f1", frequency: "Semanal", status: "feita" },
-  { id: "t8", title: "Organizar a despensa", category: "Organização", assignedTo: "f2", frequency: "Mensal", status: "pendente" },
+  { id: "t1", title: "Lavar a louça do café", category: "Cozinha", room: "Cozinha", sequence: 1, assignedTo: "f1", frequency: "Diária", status: "feita", time: "08:00" },
+  { id: "t2", title: "Limpar o fogão e a pia", category: "Limpeza", room: "Cozinha", sequence: 2, assignedTo: "f2", frequency: "Diária", status: "pendente", time: "18:00" },
+  { id: "t9", title: "Tirar o lixo da cozinha", category: "Limpeza", room: "Cozinha", sequence: 3, assignedTo: "f2", frequency: "Diária", status: "pendente" },
+  { id: "t3", title: "Arrumar os quartos", category: "Organização", room: "Quartos", sequence: 1, assignedTo: "f3", frequency: "Diária", status: "pendente" },
+  { id: "t10", title: "Abrir cortinas e arejar", category: "Organização", room: "Quartos", sequence: 2, assignedTo: "f4", frequency: "Diária", status: "pendente" },
+  { id: "t4", title: "Passear com o Bidu", category: "Pets", room: "Área externa", sequence: 1, assignedTo: "f4", frequency: "Diária", status: "pendente", time: "17:00" },
+  { id: "t11", title: "Varrer a área externa", category: "Limpeza", room: "Área externa", sequence: 2, assignedTo: "f2", frequency: "Diária", status: "pendente" },
+  { id: "t12", title: "Dar descarga de limpeza nos vasos", category: "Limpeza", room: "Banheiros", sequence: 1, assignedTo: "f1", frequency: "Diária", status: "pendente" },
+  { id: "t5", title: "Lavar roupas brancas", category: "Lavanderia", room: "Lavanderia", sequence: 1, assignedTo: "f1", frequency: "Semanal", status: "pendente" },
+  { id: "t13", title: "Passar e dobrar as roupas", category: "Lavanderia", room: "Lavanderia", sequence: 2, assignedTo: "f1", frequency: "Semanal", status: "pendente" },
+  { id: "t6", title: "Trocar lençóis", category: "Organização", room: "Quartos", sequence: 3, assignedTo: "f2", frequency: "Semanal", status: "pendente" },
+  { id: "t7", title: "Limpar banheiros a fundo", category: "Limpeza", room: "Banheiros", sequence: 2, assignedTo: "f1", frequency: "Semanal", status: "feita" },
+  { id: "t14", title: "Tirar o pó e passar pano na sala", category: "Limpeza", room: "Sala", sequence: 1, assignedTo: "f3", frequency: "Semanal", status: "pendente" },
+  { id: "t8", title: "Organizar a despensa", category: "Organização", room: "Cozinha", sequence: 4, assignedTo: "f2", frequency: "Mensal", status: "pendente" },
 ];
+
+export interface DiagnosticOption {
+  id: string;
+  label: string;
+}
+export interface DiagnosticQuestion {
+  id: string;
+  question: string;
+  options: DiagnosticOption[];
+}
+
+export const diagnosticQuestions: DiagnosticQuestion[] = [
+  {
+    id: "q1",
+    question: "Sua casa te dá paz ou peso?",
+    options: [
+      { id: "a", label: "Mais peso do que paz" },
+      { id: "b", label: "Um cansaço constante" },
+      { id: "c", label: "Tem dias bons e dias de sufoco" },
+      { id: "d", label: "Tranquila, mas quero melhorar" },
+    ],
+  },
+  {
+    id: "q2",
+    question: "O que mais pesa no seu dia a dia?",
+    options: [
+      { id: "a", label: "Tudo cai em mim" },
+      { id: "b", label: "O cansaço no fim do dia" },
+      { id: "c", label: "A bagunça volta rápido demais" },
+      { id: "d", label: "A vergonha de receber visitas" },
+    ],
+  },
+  {
+    id: "q3",
+    question: "Quem você cuida além da casa?",
+    options: [
+      { id: "a", label: "Filhos pequenos" },
+      { id: "b", label: "Filhos maiores" },
+      { id: "c", label: "Marido/companheiro" },
+      { id: "d", label: "Só eu mesma" },
+    ],
+  },
+  {
+    id: "q4",
+    question: "Quem segura a maior parte da casa?",
+    options: [
+      { id: "a", label: "Praticamente tudo cai em mim" },
+      { id: "b", label: "Eu faço e às vezes peço ajuda" },
+      { id: "c", label: "Há alguma ajuda, mas o peso é meu" },
+      { id: "d", label: "A gente divide, mas falta organização" },
+    ],
+  },
+  {
+    id: "q5",
+    question: "Qual frase mais combina com você?",
+    options: [
+      { id: "a", label: "Arrumo e em 2 dias tá bagunçado de novo" },
+      { id: "b", label: "Eu sei o que fazer, mas nunca sobra tempo" },
+      { id: "c", label: "Cada um faz do seu jeito e vira bagunça" },
+      { id: "d", label: "Só preciso de um método pra seguir" },
+    ],
+  },
+];
+
+export interface RoutineDay {
+  day: number;
+  theme: "Limpeza" | "Organização" | "Lavanderia" | "Economia doméstica";
+  task: string;
+}
+
+const routineThemes: RoutineDay["theme"][] = ["Limpeza", "Organização", "Lavanderia", "Economia doméstica"];
+const routineTasksByTheme: Record<RoutineDay["theme"], string[]> = {
+  Limpeza: ["Limpar os vidros das janelas", "Lavar as cortinas", "Higienizar o colchão", "Limpar atrás dos móveis"],
+  Organização: ["Doar 10 peças de roupa que não usa", "Organizar a gaveta de utensílios", "Arrumar o armário de produtos de limpeza", "Organizar a dispensa por categoria"],
+  Lavanderia: ["Limpar o filtro da máquina de lavar", "Revisar o cesto de roupa para doação", "Organizar o varal e os pregadores", "Separar roupas de cama por tamanho"],
+  "Economia doméstica": ["Revisar assinaturas que não usa", "Planejar o cardápio da semana", "Comparar preços do supermercado", "Anotar os gastos fixos do mês"],
+};
+
+export const routinePlan: RoutineDay[] = Array.from({ length: 30 }, (_, i) => {
+  const theme = routineThemes[i % routineThemes.length];
+  const pool = routineTasksByTheme[theme];
+  return { day: i + 1, theme, task: pool[Math.floor(i / routineThemes.length) % pool.length] };
+});
 
 export const mockShopping: ShoppingItem[] = [
   { id: "s1", name: "Tomate", category: "Hortifruti", qty: "1 kg", price: 8.9, checked: false },
@@ -110,4 +201,17 @@ export const quickActions = [
   { id: "cardapio", title: "Cardápio", icon: "UtensilsCrossed", to: "/cardapio", color: "from-clay-500 to-ink-700" },
   { id: "familia", title: "Família", icon: "Users", to: "/familia", color: "from-ink-400 to-ink-600" },
   { id: "perfil", title: "Mais", icon: "Sparkles", to: "/perfil", color: "from-sage-500 to-clay-600" },
+];
+
+export const faxinaRapidaTasks: string[] = [
+  "Recolher objetos espalhados pela sala",
+  "Limpar a pia e a bancada da cozinha",
+  "Organizar uma gaveta bagunçada",
+  "Tirar o pó da estante",
+  "Dobrar uma peça de roupa esquecida",
+  "Arrumar os sapatos na entrada",
+  "Limpar a mesa de trabalho",
+  "Esvaziar as lixeiras da casa",
+  "Guardar louça da escorredora",
+  "Passar um pano no espelho do banheiro",
 ];

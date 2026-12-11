@@ -39,7 +39,7 @@ export default function Splash() {
         className="mt-6 text-center"
       >
         <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">Rainha da Casa</h1>
-        <p className="mt-1 text-sm text-white/70">Sua casa, organizada</p>
+        <p className="mt-1 text-sm text-white/70">Tenha a casa sempre em ordem</p>
       </motion.div>
 
       <div className="absolute bottom-14 flex flex-col items-center gap-3">

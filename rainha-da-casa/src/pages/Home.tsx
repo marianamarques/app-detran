@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Bell, ChevronRight, Flame } from "lucide-react";
+import { Bell, ChevronRight, Flame, Timer } from "lucide-react";
 import Screen from "../components/Screen";
 import { useApp } from "../context/AppContext";
-import { quickActions } from "../data/mock";
+import { quickActions, routinePlan } from "../data/mock";
 import { Avatar, Card, DynamicIcon, currency } from "../components/ui";
 
 function greeting() {
@@ -14,10 +14,11 @@ function greeting() {
 }
 
 export default function Home() {
-  const { user, family, tasks, bills, pendingTasksCount, pendingBillsTotal } = useApp();
+  const { user, family, tasks, bills, routineProgress, pendingTasksCount, pendingBillsTotal } = useApp();
   const firstName = user.name.split(" ")[0];
   const todayTasks = tasks.filter((t) => t.status === "pendente").slice(0, 3);
   const nextBill = bills.find((b) => b.status !== "paga");
+  const nextRoutineDay = routinePlan.find((d) => !routineProgress.includes(d.day)) ?? routinePlan[0];
 
   return (
     <Screen padded={false} className="bg-[var(--bg)]">
@@ -73,6 +74,30 @@ export default function Home() {
                 </motion.div>
               </Link>
             ))}
+          </div>
+        </div>
+
+        <div>
+          <h2 className="mb-3 font-display font-bold text-[15px] text-[var(--text-primary)]">Seu plano</h2>
+          <div className="grid grid-cols-2 gap-3">
+            <Link to="/faxina-rapida">
+              <motion.div whileTap={{ scale: 0.97 }} className="flex h-full flex-col gap-2 rounded-2xl surface-card p-3.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-clay-500/12 text-clay-600">
+                  <Timer size={18} />
+                </span>
+                <p className="text-sm font-bold text-[var(--text-primary)]">Faxina rápida</p>
+                <p className="text-xs text-[var(--text-secondary)]">15 minutos focados</p>
+              </motion.div>
+            </Link>
+            <Link to="/rotina-30-dias">
+              <motion.div whileTap={{ scale: 0.97 }} className="flex h-full flex-col gap-2 rounded-2xl surface-card p-3.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-600">
+                  <DynamicIcon name="CalendarCheck2" size={18} />
+                </span>
+                <p className="text-sm font-bold text-[var(--text-primary)]">Rotina de 30 dias</p>
+                <p className="text-xs text-[var(--text-secondary)]">Dia {nextRoutineDay.day} · {nextRoutineDay.theme}</p>
+              </motion.div>
+            </Link>
           </div>
         </div>
 

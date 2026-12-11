@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronRight, LogOut, Moon, Sun, Users } from "lucide-react";
+import { CalendarCheck2, ChevronRight, LogOut, Moon, Sparkles, Sun, Timer, Users } from "lucide-react";
 import Screen from "../components/Screen";
 import { useApp } from "../context/AppContext";
 import { Avatar, Card } from "../components/ui";
@@ -43,9 +43,24 @@ export default function Perfil() {
           <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">Família ({family.length})</span>
           <ChevronRight size={16} className="text-[var(--text-secondary)]" />
         </Link>
-        <Link to="/cardapio" className="flex items-center gap-3 px-4 py-3.5">
+        <Link to="/cardapio" className="flex items-center gap-3 border-b border-[var(--border-soft)] px-4 py-3.5">
           <span className="w-[17px]" />
           <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">Cardápio da semana</span>
+          <ChevronRight size={16} className="text-[var(--text-secondary)]" />
+        </Link>
+        <Link to="/faxina-rapida" className="flex items-center gap-3 border-b border-[var(--border-soft)] px-4 py-3.5">
+          <Timer size={17} className="text-[var(--text-secondary)]" />
+          <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">Faxina rápida de 15 min</span>
+          <ChevronRight size={16} className="text-[var(--text-secondary)]" />
+        </Link>
+        <Link to="/rotina-30-dias" className="flex items-center gap-3 border-b border-[var(--border-soft)] px-4 py-3.5">
+          <CalendarCheck2 size={17} className="text-[var(--text-secondary)]" />
+          <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">Rotina de 30 dias</span>
+          <ChevronRight size={16} className="text-[var(--text-secondary)]" />
+        </Link>
+        <Link to="/diagnostico" className="flex items-center gap-3 px-4 py-3.5">
+          <Sparkles size={17} className="text-[var(--text-secondary)]" />
+          <span className="flex-1 text-sm font-medium text-[var(--text-primary)]">Refazer diagnóstico</span>
           <ChevronRight size={16} className="text-[var(--text-secondary)]" />
         </Link>
       </div>
